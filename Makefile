@@ -22,3 +22,27 @@ status:
 			git -C "$$d" status -s; \
 		fi; \
 	done
+
+# --- ds-labs (auto-added) ---
+LAB_REPOS := polars-lab datasette-lab pandera-guard altair-viz mlflow-local-lab
+
+.PHONY: status-labs test-labs
+status-labs:
+	@for r in $(LAB_REPOS); do \
+		if [ -d "../$$r" ]; then \
+			echo "--- $$r ---"; \
+			git -C "../$$r" status -s; \
+		fi; \
+	done
+
+test-labs:
+	@for r in $(LAB_REPOS); do \
+		if [ -d "../$$r/tests" ]; then \
+			echo "=== ../$$r ==="; \
+			if [ -x "$$HOME/.venvs/$$r/bin/python" ]; then \
+				"$$HOME/.venvs/$$r/bin/python" -m unittest discover -s "../$$r/tests" -v; \
+			else \
+				python3 -m unittest discover -s "../$$r/tests" -v; \
+			fi; \
+		fi; \
+	done
