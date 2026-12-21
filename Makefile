@@ -46,3 +46,7 @@ test-labs:
 			fi; \
 		fi; \
 	done
+
+.PHONY: smoke-pipeline
+smoke-pipeline:
+	PYTHONPATH= python3 scripts/smoke_pipeline.py
