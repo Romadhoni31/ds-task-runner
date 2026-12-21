@@ -24,7 +24,7 @@ status:
 	done
 
 # --- ds-labs (auto-added) ---
-LAB_REPOS := polars-lab datasette-lab pandera-guard altair-viz mlflow-local-lab
+LAB_REPOS := polars-lab datasette-lab pandera-guard altair-viz mlflow-local-lab parquet-lite-lab drift-sentinel-lab sqlite-etl-runner vega-report-cli
 
 .PHONY: status-labs test-labs
 status-labs:
