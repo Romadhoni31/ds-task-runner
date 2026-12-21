@@ -50,3 +50,7 @@ test-labs:
 .PHONY: smoke-pipeline
 smoke-pipeline:
 	PYTHONPATH= python3 scripts/smoke_pipeline.py
+
+.PHONY: smoke-analyst
+smoke-analyst:
+	PYTHONPATH= python3 scripts/smoke_analyst.py
